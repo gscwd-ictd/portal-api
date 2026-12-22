@@ -74,6 +74,15 @@ export class PdsService {
     private readonly dataSource: DataSource,
   ) {}
 
+  /** a PDS is filled in once its personal information is saved */
+  async getPdsStatus(employeeId: string) {
+    const [row] = await this.dataSource.query(
+      `SELECT COUNT(*) n FROM pds_basic_personal_info WHERE user_id_fk = ?;`,
+      [employeeId]
+    );
+    return { hasPds: Number(row?.n ?? 0) > 0 };
+  }
+
   async savePds(pdsDto: PdsDTO, employeeId: string) {
     try {
       const result = await this.dataSource.manager.transaction(async (transactionalEntityManager) => {
