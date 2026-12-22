@@ -13,6 +13,12 @@ export class PdsController {
     return await this.pdsService.getPdsV2(employeeId);
   }
 
+  /** Employee Portal: has the employee filled in a PDS? (newly hired employees are reminded when not) */
+  @Get(':employee_id/status')
+  async getPdsStatus(@Param('employee_id') employeeId: string) {
+    return await this.pdsService.getPdsStatus(employeeId);
+  }
+
   @Get(':employee_id/v2')
   async getPdsV2(@Param('employee_id') employeeId: string) {
     return await this.pdsService.getPdsV2(employeeId);
