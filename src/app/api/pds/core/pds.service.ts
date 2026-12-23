@@ -77,8 +77,10 @@ export class PdsService {
   /** a PDS is filled in once its personal information is saved */
   async getPdsStatus(employeeId: string) {
     const [row] = await this.dataSource.query(
-      `SELECT COUNT(*) n FROM pds_basic_personal_info WHERE user_id_fk = ?;`,
-      [employeeId]
+      // the PDS is keyed by the user (employees.user_id_fk); accept the employee id or the user id
+      `SELECT COUNT(*) n FROM pds_basic_personal_info
+        WHERE user_id_fk = ? OR user_id_fk IN (SELECT user_id_fk FROM employees WHERE employee_id = ?);`,
+      [employeeId, employeeId]
     );
     return { hasPds: Number(row?.n ?? 0) > 0 };
   }
